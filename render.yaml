@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: osu-rank-guesser
+    env: node
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: OSU_CLIENT_ID
+        sync: false
+      - key: OSU_CLIENT_SECRET
+        sync: false

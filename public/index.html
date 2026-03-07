@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>osu! Rank Guesser</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="bg-pattern"></div>
+  <div class="container">
+    <header>
+      <h1>
+        <span class="osu-icon">○</span>
+        osu! Rank Guesser
+      </h1>
+      <p class="subtitle">Guess the global rank. How good is your rank intuition?</p>
+      <div class="score-bar">
+        <span>Score: <strong id="totalScore">0</strong></span>
+        <span>Round: <strong id="roundNum">0</strong></span>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- Start screen -->
+      <section id="startScreen" class="screen">
+        <div class="card intro-card">
+          <h2>How to Play</h2>
+          <p>You'll see a player's profile: avatar, country, level, play count, accuracy, and grade distribution.</p>
+          <p><strong>Your job:</strong> Guess their global rank (#1 to ~2,000,000).</p>
+          <p>Closer guesses = more points. Good luck!</p>
+          <button id="startBtn" class="btn btn-primary">Start Guessing</button>
+        </div>
+      </section>
+
+      <!-- Loading -->
+      <section id="loadingScreen" class="screen hidden">
+        <div class="card loading-card">
+          <div class="spinner"></div>
+          <p>Finding a player...</p>
+        </div>
+      </section>
+
+      <!-- Guess screen -->
+      <section id="guessScreen" class="screen hidden">
+        <div class="card player-card">
+          <div class="player-header">
+            <img id="playerAvatar" src="" alt="Avatar" class="avatar">
+            <div class="player-info">
+              <h2 id="playerName">username</h2>
+              <span id="playerCountry" class="country-flag"></span>
+              <span id="playerCountryName" class="country-name"></span>
+            </div>
+          </div>
+          <div class="stats-grid">
+            <div class="stat">
+              <span class="stat-label">Level</span>
+              <span id="statLevel" class="stat-value">0</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Play Count</span>
+              <span id="statPlays" class="stat-value">0</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Accuracy</span>
+              <span id="statAcc" class="stat-value">0%</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Total Hits</span>
+              <span id="statHits" class="stat-value">0</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Max Combo</span>
+              <span id="statCombo" class="stat-value">0</span>
+            </div>
+          </div>
+          <div class="grades">
+            <span class="grade" title="SS">SS <strong id="gradeSS">0</strong></span>
+            <span class="grade" title="S">S <strong id="gradeS">0</strong></span>
+            <span class="grade" title="A">A <strong id="gradeA">0</strong></span>
+          </div>
+        </div>
+        <div class="guess-section">
+          <label for="rankInput">Your rank guess:</label>
+          <div class="guess-row">
+            <input type="range" id="rankSlider" min="1" max="2000000" value="100000" step="1000">
+            <input type="number" id="rankInput" min="1" max="2000000" value="100000" placeholder="e.g. 50000">
+          </div>
+          <div class="rank-preview">#<span id="rankPreview">100,000</span></div>
+          <button id="submitGuess" class="btn btn-primary">Lock In</button>
+        </div>
+      </section>
+
+      <!-- Result screen -->
+      <section id="resultScreen" class="screen hidden">
+        <div class="card result-card">
+          <h2 id="resultTitle">Result</h2>
+          <div class="result-stats">
+            <p>Actual rank: <strong id="actualRank">—</strong></p>
+            <p>Your guess: <strong id="yourGuess">—</strong></p>
+            <p>Difference: <strong id="difference">—</strong></p>
+            <p class="points">+<span id="pointsEarned">0</span> points</p>
+          </div>
+          <button id="nextRound" class="btn btn-primary">Next Player</button>
+        </div>
+      </section>
+
+      <!-- Error overlay -->
+      <div id="errorToast" class="toast hidden"></div>
+    </main>
+
+    <footer>
+      <p>Uses osu! API. Not affiliated with ppy. Add your API keys in .env to play.</p>
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

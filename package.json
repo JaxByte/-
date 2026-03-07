@@ -1,0 +1,13 @@
+{
+  "name": "osu-rank-guesser",
+  "version": "1.0.0",
+  "description": "Guess osu! player ranks - Koi-style rank guessing game",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": ["osu", "rank", "guessing", "game"],
+  "author": "",
+  "license": "MIT"
+}
